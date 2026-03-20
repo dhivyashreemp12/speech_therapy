@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Audio files
+*.wav
+*.mp3
+temp_audio.wav
+
+# IDE
+.vscode/
+.idea/
