@@ -10,8 +10,19 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # MongoDB Connection
-# Default to localhost if not specified
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
+# Prefer Streamlit secrets in cloud, then environment variables, then localhost.
+def _resolve_mongo_uri():
+    try:
+        import streamlit as st
+        if "MONGO_URI" in st.secrets:
+            return st.secrets["MONGO_URI"]
+    except Exception:
+        pass
+
+    return os.getenv("MONGO_URI", "mongodb://localhost:27017/")
+
+
+MONGO_URI = _resolve_mongo_uri()
 DB_NAME = "therapy_hub"
 
 client = pymongo.MongoClient(MONGO_URI)
